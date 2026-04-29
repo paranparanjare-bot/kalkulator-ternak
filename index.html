@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Bobot Ternak</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: auto; background-color: #f9f9f9; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; }
+        label { font-weight: bold; display: block; margin-top: 15px; }
+        input[type="range"] { width: 100%; margin-top: 10px; cursor: pointer; }
+        input[type="number"] { width: 80px; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; }
+        .input-group { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+        .result-box { background: #e3f2fd; padding: 15px; border-radius: 8px; margin-top: 25px; border-left: 5px solid #1976d2; }
+        .result-item { margin-bottom: 10px; font-size: 1.1em; color: #444; }
+        .result-item span { font-weight: bold; color: #1976d2; font-size: 1.2em; }
+        .disclaimer { font-size: 0.85em; color: #666; margin-top: 15px; font-style: italic; }
+        .guide { font-size: 0.9em; background: #fff3e0; padding: 15px; border-left: 5px solid #ff9800; margin-bottom: 20px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Kalkulator Bobot Ternak</h2>
+    
+    <div class="guide">
+        <strong>📌 Panduan Mengukur:</strong><br><br>
+        - <strong>Lingkar Dada:</strong> Lilitkan meteran di dada, tepat di belakang siku kaki depan. Pastikan pas (tidak longgar maupun ketat).<br><br>
+        - <strong>Panjang Badan:</strong> Ukur lurus dari siku bahu depan hingga ke benjolan tulang duduk (panggul belakang).
+    </div>
+
+    <label for="ld-slider">Lingkar Dada (cm):</label>
+    <div class="input-group">
+        <input type="range" id="ld-slider" min="30" max="250" value="130" oninput="updateValues()">
+        <input type="number" id="ld-input" min="30" max="250" value="130" oninput="updateSliders()">
+    </div>
+
+    <label for="pb-slider">Panjang Badan (cm):</label>
+    <div class="input-group">
+        <input type="range" id="pb-slider" min="30" max="200" value="110" oninput="updateValues()">
+        <input type="number" id="pb-input" min="30" max="200" value="110" oninput="updateSliders()">
+    </div>
+
+    <div class="result-box">
+        <div class="result-item">Sapi Besar (Rumus Schoorl): <br><span id="res-schoorl-besar">0</span> kg</div>
+        <div class="result-item">Sapi Lokal (Rumus Modifikasi): <br><span id="res-schoorl-lokal">0</span> kg</div>
+        <div class="result-item">Sapi / Kambing (Rumus Winter): <br><span id="res-winter">0</span> kg</div>
+        <p class="disclaimer">*Catatan: Angka di atas adalah estimasi. Biasanya terdapat bias 5% - 15% dari bobot timbangan asli, sangat bergantung pada kondisi fisik (kurus/gemuk) ternak.</p>
+    </div>
+</div>
+
+<script>
+    function hitungBobot() {
+        let ld = parseFloat(document.getElementById("ld-input").value) || 0;
+        let pb = parseFloat(document.getElementById("pb-input").value) || 0;
+
+        // Logika Perhitungan Matematika
+        let schoorlBesar = Math.pow((ld + 22), 2) / 100;
+        let schoorlLokal = Math.pow((ld + 18), 2) / 100;
+        let winter = (Math.pow(ld, 2) * pb) / 10840;
+
+        // Tampilkan Hasil Real-time
+        document.getElementById("res-schoorl-besar").innerText = schoorlBesar.toFixed(2);
+        document.getElementById("res-schoorl-lokal").innerText = schoorlLokal.toFixed(2);
+        document.getElementById("res-winter").innerText = winter.toFixed(2);
+    }
+
+    function updateValues() {
+        document.getElementById("ld-input").value = document.getElementById("ld-slider").value;
+        document.getElementById("pb-input").value = document.getElementById("pb-slider").value;
+        hitungBobot();
+    }
+
+    function updateSliders() {
+        document.getElementById("ld-slider").value = document.getElementById("ld-input").value;
+        document.getElementById("pb-slider").value = document.getElementById("pb-input").value;
+        hitungBobot();
+    }
+
+    // Eksekusi hitungan awal saat halaman pertama kali dibuka
+    hitungBobot();
+</script>
+</body>
+</html>
