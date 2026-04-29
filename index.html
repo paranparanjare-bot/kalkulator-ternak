@@ -3,83 +3,239 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator Bobot Ternak</title>
+    <title>Kalkulator Bobot Ternak Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: auto; background-color: #f9f9f9; }
-        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
-        h2 { text-align: center; color: #333; }
-        label { font-weight: bold; display: block; margin-top: 15px; }
-        input[type="range"] { width: 100%; margin-top: 10px; cursor: pointer; }
-        input[type="number"] { width: 80px; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; }
-        .input-group { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
-        .result-box { background: #e3f2fd; padding: 15px; border-radius: 8px; margin-top: 25px; border-left: 5px solid #1976d2; }
-        .result-item { margin-bottom: 10px; font-size: 1.1em; color: #444; }
-        .result-item span { font-weight: bold; color: #1976d2; font-size: 1.2em; }
-        .disclaimer { font-size: 0.85em; color: #666; margin-top: 15px; font-style: italic; }
-        .guide { font-size: 0.9em; background: #fff3e0; padding: 15px; border-left: 5px solid #ff9800; margin-bottom: 20px; border-radius: 4px; }
+        :root {
+            --primary: #059669;
+            --primary-light: #d1fae5;
+            --bg-gradient: linear-gradient(135deg, #f0fdf4 0%, #c6f6d5 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-top: 5px;
+        }
+
+        .input-group {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid #f3f4f6;
+        }
+
+        .input-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .number-input {
+            width: 70px;
+            padding: 8px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--primary);
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .number-input:focus {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .results-container {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+
+        .result-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-title {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+
+        .result-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .result-value span {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .disclaimer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #9ca3af;
+            margin-top: 25px;
+            line-height: 1.5;
+        }
     </style>
 </head>
 <body>
 
-<div class="card">
-    <h2>Kalkulator Bobot Ternak</h2>
+<div class="app-container">
+    <div class="header">
+        <h2>Bobot Ternak</h2>
+        <p>Estimasi cerdas tanpa timbangan</p>
+    </div>
+
+    <div class="input-group">
+        <div class="input-header">
+            <label for="ld-slider">Lingkar Dada (cm)</label>
+            <input type="number" id="ld-input" class="number-input" min="30" max="250" value="130">
+        </div>
+        <input type="range" id="ld-slider" min="30" max="250" value="130">
+    </div>
+
+    <div class="input-group">
+        <div class="input-header">
+            <label for="pb-slider">Panjang Badan (cm)</label>
+            <input type="number" id="pb-input" class="number-input" min="30" max="200" value="110">
+        </div>
+        <input type="range" id="pb-slider" min="30" max="200" value="110">
+    </div>
+
+    <div class="results-container">
+        <div class="result-card">
+            <div class="result-title">Sapi Besar (Schoorl)</div>
+            <div class="result-value" id="res-schoorl-besar">0 <span>kg</span></div>
+        </div>
+        <div class="result-card" style="border-color: #3b82f6;">
+            <div class="result-title">Sapi Lokal (Schoorl)</div>
+            <div class="result-value" id="res-schoorl-lokal">0 <span>kg</span></div>
+        </div>
+        <div class="result-card" style="border-color: #f59e0b;">
+            <div class="result-title">Kambing/Domba (Winter)</div>
+            <div class="result-value" id="res-winter">0 <span>kg</span></div>
+        </div>
+    </div>
     
-    <div class="guide">
-        <strong>📌 Panduan Mengukur:</strong><br><br>
-        - <strong>Lingkar Dada:</strong> Lilitkan meteran di dada, tepat di belakang siku kaki depan. Pastikan pas (tidak longgar maupun ketat).<br><br>
-        - <strong>Panjang Badan:</strong> Ukur lurus dari siku bahu depan hingga ke benjolan tulang duduk (panggul belakang).
-    </div>
-
-    <label for="ld-slider">Lingkar Dada (cm):</label>
-    <div class="input-group">
-        <input type="range" id="ld-slider" min="30" max="250" value="130" oninput="updateValues()">
-        <input type="number" id="ld-input" min="30" max="250" value="130" oninput="updateSliders()">
-    </div>
-
-    <label for="pb-slider">Panjang Badan (cm):</label>
-    <div class="input-group">
-        <input type="range" id="pb-slider" min="30" max="200" value="110" oninput="updateValues()">
-        <input type="number" id="pb-input" min="30" max="200" value="110" oninput="updateSliders()">
-    </div>
-
-    <div class="result-box">
-        <div class="result-item">Sapi Besar (Rumus Schoorl): <br><span id="res-schoorl-besar">0</span> kg</div>
-        <div class="result-item">Sapi Lokal (Rumus Modifikasi): <br><span id="res-schoorl-lokal">0</span> kg</div>
-        <div class="result-item">Sapi / Kambing (Rumus Winter): <br><span id="res-winter">0</span> kg</div>
-        <p class="disclaimer">*Catatan: Angka di atas adalah estimasi. Biasanya terdapat bias 5% - 15% dari bobot timbangan asli, sangat bergantung pada kondisi fisik (kurus/gemuk) ternak.</p>
+    <div class="disclaimer">
+        *Angka ini adalah estimasi. Toleransi bias 5-15% dari bobot asli tergantung kondisi fisik hewan.
     </div>
 </div>
 
 <script>
-    function hitungBobot() {
-        let ld = parseFloat(document.getElementById("ld-input").value) || 0;
-        let pb = parseFloat(document.getElementById("pb-input").value) || 0;
+    document.addEventListener("DOMContentLoaded", function() {
+        const ldSlider = document.getElementById("ld-slider");
+        const ldInput = document.getElementById("ld-input");
+        const pbSlider = document.getElementById("pb-slider");
+        const pbInput = document.getElementById("pb-input");
 
-        // Logika Perhitungan Matematika
-        let schoorlBesar = Math.pow((ld + 22), 2) / 100;
-        let schoorlLokal = Math.pow((ld + 18), 2) / 100;
-        let winter = (Math.pow(ld, 2) * pb) / 10840;
+        function calculateWeights() {
+            // Parse nilai input, gunakan angka 0 jika input kosong/tidak valid
+            const ld = parseFloat(ldInput.value) || 0;
+            const pb = parseFloat(pbInput.value) || 0;
 
-        // Tampilkan Hasil Real-time
-        document.getElementById("res-schoorl-besar").innerText = schoorlBesar.toFixed(2);
-        document.getElementById("res-schoorl-lokal").innerText = schoorlLokal.toFixed(2);
-        document.getElementById("res-winter").innerText = winter.toFixed(2);
-    }
+            // Hitung rumus
+            const schoorlBesar = Math.pow((ld + 22), 2) / 100;
+            const schoorlLokal = Math.pow((ld + 18), 2) / 100;
+            const winter = (Math.pow(ld, 2) * pb) / 10840;
 
-    function updateValues() {
-        document.getElementById("ld-input").value = document.getElementById("ld-slider").value;
-        document.getElementById("pb-input").value = document.getElementById("pb-slider").value;
-        hitungBobot();
-    }
+            // Render ke layar (menambahkan span "kg" dengan styling terpisah)
+            document.getElementById("res-schoorl-besar").innerHTML = `${schoorlBesar.toFixed(1)} <span>kg</span>`;
+            document.getElementById("res-schoorl-lokal").innerHTML = `${schoorlLokal.toFixed(1)} <span>kg</span>`;
+            document.getElementById("res-winter").innerHTML = `${winter.toFixed(1)} <span>kg</span>`;
+        }
 
-    function updateSliders() {
-        document.getElementById("ld-slider").value = document.getElementById("ld-input").value;
-        document.getElementById("pb-slider").value = document.getElementById("pb-input").value;
-        hitungBobot();
-    }
+        function syncLdFromSlider() { ldInput.value = ldSlider.value; calculateWeights(); }
+        function syncLdFromInput() { ldSlider.value = ldInput.value; calculateWeights(); }
+        function syncPbFromSlider() { pbInput.value = pbSlider.value; calculateWeights(); }
+        function syncPbFromInput() { pbSlider.value = pbInput.value; calculateWeights(); }
 
-    // Eksekusi hitungan awal saat halaman pertama kali dibuka
-    hitungBobot();
+        // Pasang Event Listeners
+        ldSlider.addEventListener("input", syncLdFromSlider);
+        ldInput.addEventListener("input", syncLdFromInput);
+        pbSlider.addEventListener("input", syncPbFromSlider);
+        pbInput.addEventListener("input", syncPbFromInput);
+
+        // Eksekusi hitungan awal
+        calculateWeights();
+    });
 </script>
 </body>
 </html>
